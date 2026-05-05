@@ -1,0 +1,11 @@
+{
+  "type": "module",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1", 
+    "p-limit": "^7.3.0",
+    "axios": "^1.6.0",
+    "marked": "^12.0.0",
+    "supertest": "^6.3.3",
+    "express": "^4.18.2"
+  }
+}
