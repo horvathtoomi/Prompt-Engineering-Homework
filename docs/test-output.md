@@ -1,54 +1,86 @@
-## GET /api/v1/status
-**Leírás:** Visszaadja a szerver aktuális állapotát és verzióját.
+## POST /pet
+**Leírás:** Egy új kisállat regisztrálása az áruházba.
 
 ### Paraméterek
-Ez az endpoint nem fogad paramétereket.
+| Név | Típus | Kötelező | Leírás |
+|---|---|---|---|
+| `id` | integer | Nem | A kisállat egyedi azonosítója. |
+| `name` | string | Igen | A kisállat neve. |
+| `category` | object | Nem | A kisállat kategóriája. |
+| `category.id` | integer | Nem | A kategória azonosítója. |
+| `category.name` | string | Nem | A kategória neve. |
+| `photoUrls` | array | Igen | A kisállat fényképének URL-jei. |
+| `tags` | array | Nem | A kisállathoz tartozó címkék. |
+| `tags.id` | integer | Nem | A címke azonosítója. |
+| `tags.name` | string | Nem | A címke neve. |
+| `status` | string | Nem | A kisállat státusza (pl. "available", "pending", "sold"). |
 
 ### Response
-A szerver válasza egy JSON objektum, amely a szerver állapotát írja le.
-
-| Kód | Leírás           | Tartalom                                     |
-|-----|------------------|----------------------------------------------|
-| 200 | Rendszer online  | `{"status": "online", "version": "1.0.0"}` |
-| 500 | Belső szerverhiba | `{"error": "Belső szerverhiba"}`          |
+| Kód | Leírás | Tartalom |
+|---|---|---|
+| 200 | Sikeres művelet | A létrehozott kisállat adatai. |
+| 405 | Érvénytelen bemenet | Hibaüzenet a helytelen bemeneti adatokról. |
 
 ### Hibakódok
-*   **500 Internal Server Error:** Jelzi, hogy a szerver belső hibát észlelt, és nem tudta teljesíteni a kérést.
+* **405 (Invalid Input):** Az egyik kötelező mező hiányzik, vagy érvénytelen formátumban van megadva.
 
 ### Példák
 
-**cURL:**
+#### cURL
 ```bash
-curl -X GET "https://api.example.com/api/v1/status"
+curl -X POST \
+  http://your-api-domain.com/pet \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "id": 1,
+    "name": "Füles",
+    "category": {
+      "id": 1,
+      "name": "Kutya"
+    },
+    "photoUrls": [
+      "http://example.com/puppy.jpg"
+    ],
+    "tags": [
+      {
+        "id": 0,
+        "name": "kölyök"
+      }
+    ],
+    "status": "available"
+  }'
 ```
 
-**Python (requests):**
+#### Python requests
 ```python
 import requests
+import json
 
-try:
-    response = requests.get("https://api.example.com/api/v1/status")
-    response.raise_for_status()  # Hibát dob, ha a válasz nem 2xx
-    data = response.json()
-    print(f"Szerver állapota: {data['status']}, verzió: {data['version']}")
-except requests.exceptions.RequestException as e:
-    print(f"Hiba történt: {e}")
-except KeyError:
-    print("A válasz nem tartalmazza a várt kulcsokat.")
-
-```
-
-**Példa sikeres válasz (200 OK):**
-```json
-{
-  "status": "online",
-  "version": "1.0.0"
+url = "http://your-api-domain.com/pet"
+payload = {
+    "id": 1,
+    "name": "Füles",
+    "category": {
+        "id": 1,
+        "name": "Kutya"
+    },
+    "photoUrls": [
+        "http://example.com/puppy.jpg"
+    ],
+    "tags": [
+        {
+            "id": 0,
+            "name": "kölyök"
+        }
+    ],
+    "status": "available"
 }
-```
-
-**Példa belső szerverhiba válasz (500 Internal Server Error):**
-```json
-{
-  "error": "Belső szerverhiba"
+headers = {
+    'Content-Type': 'application/json'
 }
+
+response = requests.post(url, data=json.dumps(payload), headers=headers)
+
+print(response.status_code)
+print(response.json())
 ```

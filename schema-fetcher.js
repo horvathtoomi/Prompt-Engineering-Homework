@@ -38,6 +38,6 @@ function extractEndpoints(schema) {
     return endpoints;
 }
 
-const schema = await fetchOpenAPISchema('https://api.example.com');
+const schema = await fetchOpenAPISchema('https://petstore.swagger.io/v2/swagger.json');
 const endpoints = extractEndpoints(schema);
 console.log(`${endpoints.length} endpoint kinyerve`);

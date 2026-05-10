@@ -4,16 +4,14 @@ import { writeFileSync, mkdirSync } from 'fs';
 
 const endpoints = [
     {
-        method: 'GET',
-        path: '/api/v1/status',
-        summary: 'API státusz lekérdezése',
-        description: 'Visszaadja a szerver aktuális állapotát és verzióját.',
-        tags: ['System'],
+        method: 'POST',
+        path: '/pet',
+        summary: 'Új kisállat hozzáadása',
+        description: 'Egy új kisállat regisztrálása.',
+        tags: ['pet'],
         parameters: [],
-        responses: {
-            '200': { description: 'Rendszer online' },
-            '500': { description: 'Belső szerverhiba' }
-        }
+        requestBody: { name: "string", photoUrls: ["string"] },
+        responses: { '200': { description: 'Sikeres művelet' }, '405': { description: 'Érvénytelen bemenet' } }
     }
 ];
 
